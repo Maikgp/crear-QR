@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de codigo QR</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="formulario">
+            <h2>Añade contenido al codigo QR - texto o URL</h2>
+            <div class="campo">
+                <label for="nombre"> Nombre del codigo QR</label>
+                <input type="text" id="nombre" placeholder="Ej. Javascript">
+            </div>
+            <div class="campo">
+                <label for="texto">Texto simple</label>
+                <input type="text" id="texto" placeholder="Ej. Javascript">
+            </div>
+            <div class="campo">
+                <label for="color">Color del código QR</label>
+                <div class="colores">
+                    <label class="color-option" style="background-color: #000000;"> 
+                        <input type="radio" name="color" value="#000000" checked>
+                    </label>
+
+
+                    <label class="color-option" style="background-color: #2862ad;">
+                        <input type="radio" name="color" value="#2862ad">
+                    </label>
+
+
+                    <label class="color-option" style="background-color: #1cc739;">
+                        <input type="radio" name="color" value="#1cc739">
+                    </label>
+
+
+                    <label class="color-option" style="background-color: #550945;">
+                        <input type="radio" name="color" value="#550945">
+                    </label>
+
+
+                    <label class="color-option" style="background-color: #dd0606;">
+                        <input type="radio" name="color" value="#dd0606">
+                    </label>
+
+
+                </div>
+
+
+            </div>
+
+            <button class="btn" id="btn-generar" onclick="generarQR()" disabled>Generar Codigo QR</button>
+            <button class="btn" id="btn-descargar" onclick="descargarQR()" disabled>Descargar QR</button>
+            <button class="btn" id="btn-crear-otro" onclick="reiniciarFormulario()">Crear otro</button>
+        </div>
+        <div class="preview">
+            <div class="phone-frame">
+                <div class="qr-container">
+                    <canvas id="qrcode"></canvas>
+                    <p>Escanéame</p>
+                </div>
+            </div>
+        </div>
+
+
+
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
